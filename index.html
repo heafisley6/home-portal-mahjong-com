@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.2, user-scalable=yes">
+  <title>麻将胡了 · 简明指南与访问提醒</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #e9f3f0; /* 柔白绿底 */
+      color: #1e2e2c;
+      line-height: 1.6;
+    }
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 2.8rem;
+    }
+
+    /* 杂志专题 banner */
+    .hero {
+      background: linear-gradient(145deg, #0e6b5e 0%, #1b8a7a 70%, #349c8b 100%);
+      border-radius: 2rem 2rem 2rem 2rem;
+      padding: 2.2rem 1.8rem;
+      margin-bottom: 2.5rem;
+      color: #f0fcf7;
+      box-shadow: 0 12px 24px -8px rgba(8, 54, 46, 0.25);
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .hero .sub {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      font-weight: 350;
+      border-left: 3px solid #b5e6db;
+      padding-left: 1rem;
+      margin: 0.6rem 0 0.2rem 0;
+    }
+    .hero .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-top: 1.4rem;
+    }
+    .badge-grid span {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(2px);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    /* 网格卡片模块 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin: 2rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 900px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffffec;
+      border-radius: 1.6rem;
+      padding: 1.6rem 1.6rem 1.4rem;
+      box-shadow: 0 6px 14px rgba(0, 30, 25, 0.06);
+      border: 1px solid #c9ddd6;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -6px rgba(12, 68, 58, 0.12);
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #136157;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .card h3::before {
+      content: "◇";
+      color: #2d9b88;
+      font-size: 1.4rem;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #243b37;
+      margin-bottom: 0.4rem;
+    }
+
+    /* 介绍段落 (三段自然承接) */
+    .intro-block {
+      background: #f3faf8;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.6rem 1.8rem;
+      margin: 2rem 0 1.2rem;
+      border: 1px solid #b7d6cd;
+    }
+    .intro-block p {
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      color: #1b3a34;
+    }
+    .intro-block p:last-child {
+      margin-bottom: 0;
+    }
+    .intro-highlight {
+      background: #d7eee8;
+      padding: 0.1rem 1rem;
+      border-left: 4px solid #1b8f7b;
+      border-radius: 0 12px 12px 0;
+      margin: 1.2rem 0;
+      font-style: normal;
+    }
+
+    /* FAQ 摘要 (杂志式) */
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 1.4rem;
+      padding: 1.6rem 1.5rem 1.2rem;
+      margin: 2rem 0 1.8rem;
+      border: 1px solid #c2dbd3;
+    }
+    .faq-mini h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #0b5347;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .faq-mini h2::after {
+      content: " ⋯";
+      letter-spacing: 2px;
+      color: #2d9b88;
+    }
+    .faq-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed #bcd9d0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-item strong {
+      color: #115a4d;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .faq-item span {
+      display: block;
+      margin-top: 2px;
+      color: #34544d;
+      font-size: 0.9rem;
+    }
+
+    /* 页尾访问提示 */
+    .footer-note {
+      margin-top: 2.5rem;
+      padding: 1.6rem 1.2rem 1.2rem;
+      background: linear-gradient(to right, #deefe9, #cbe5dd);
+      border-radius: 2rem 2rem 1rem 1rem;
+      text-align: center;
+      font-size: 1rem;
+      border: 1px solid #aaccc1;
+    }
+    .footer-note p {
+      margin: 0.4rem 0;
+      color: #123b33;
+    }
+    .footer-note .visit-hint {
+      background: #0c594b;
+      color: #effbf5;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      margin: 0.6rem 0 0.2rem;
+    }
+
+    /* 链接样式：自然嵌入 */
+    a {
+      color: #0b6b5b;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: #79b9ab;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    a:hover {
+      color: #043d33;
+      text-decoration-color: #115e4e;
+    }
+    .inline-link {
+      word-break: break-word;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #98c3b7, transparent);
+      margin: 1.6rem 0;
+    }
+
+    /* 移动端打磨 */
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .hero {
+        padding: 1.6rem 1.2rem;
+      }
+      .card {
+        padding: 1.3rem;
+      }
+      .intro-block {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- 首页横幅 -->
+  <header class="hero">
+    <h1>麻将胡了</h1>
+    <div class="sub">简明指南 · 从入门到熟悉</div>
+    <div class="badge-grid">
+      <span>🀄 牌型观察</span>
+      <span>📘 规则要点</span>
+      <span>🧠 策略备忘</span>
+      <span>⚡ 访问提醒</span>
+    </div>
+  </header>
+
+  <!-- 背景说明 + 三段自然介绍 (杂志专题式) -->
+  <div class="intro-block">
+    <p><strong>关于“麻将胡了”的背景与定位</strong><br>
+    麻将这项传统运动在数字时代不断演变，而「胡牌」正是每一局最核心的节点。对于许多新接触麻将的朋友，胡牌规则、番种计算以及不同玩法的细节常常令人困惑。本页围绕简明指南的视角，提供关于<a href="https://home-portal-mahjong.com" class="inline-link">麻将胡了</a>的基础知识框架与访问提醒，帮助你更顺畅地了解这一主题。</p>
+
+    <p>第一个需要理解的概念是——所谓“胡了”即达成有效牌型并宣告胜利。但不同地区、不同平台对于胡牌牌型、允许的番数、自摸与点炮的规则都有微妙差异。若你正寻找一个统一的信息入口，<a href="https://home-portal-mahjong.com" class="inline-link">麻将胡了</a>提供了多种规则背景下的说明与整合，适合作为快速查阅的起点。</p>
+
+    <div class="intro-highlight">
+      <p>⚡ 提示：胡牌判定的基础——凑齐四组顺子/刻子加一对将牌。但遇到特殊牌型（如七对、十三幺等）时，请务必核对具体规则。</p>
+    </div>
+
+    <p>第二个层面是策略与观察。无论是线上还是线下，养成观察剩余牌、推测对手进张的习惯，会明显提升胡牌效率。从简明角度出发，优先记住“盯下家、顾对家”的口诀，并利用<a href="https://home-portal-mahjong.com" class="inline-link">麻将胡了</a>平台提供的常见牌型图解作为参考，对初学者尤其有帮助。</p>
+
+    <p>第三，也是容易被忽略的一点：访问前请确认你所在的地区是否允许参与相关互动。本指南不提供任何诱导行为，而是从知识整理的角度，让读者在了解规则的同时保持自觉。网站 <a href="https://home-portal-mahjong.com" class="inline-link">麻将胡了</a> 的内容始终以教育性、文化性为初衷，适合作为麻将入门者的信息补充。</p>
+  </div>
+
+  <!-- 网格卡片：特点/场景/备忘 -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>规则速查</h3>
+      <p>门清、混一色、清一色、碰碰胡⋯⋯核心番种定义与示例整理。适合对局间隙快速翻看。</p>
+      <p style="margin-top:0.6rem; font-size:0.9rem; color: #3f685f;">📌 部分规则因地域而异，请以实际游戏为准。</p>
+    </div>
+    <div class="card">
+      <h3>常见场景</h3>
+      <p>家庭娱乐、朋友聚会、在线练习——不同场景下胡牌节奏与心理准备各有侧重。本专题建议以轻松心态参与。</p>
+      <p style="margin-top:0.6rem; font-size:0.9rem; color: #3f685f;">🎯 不设目标，享受推理过程。</p>
+    </div>
+    <div class="card">
+      <h3>访问备忘</h3>
+      <p>开始前确认设备网络稳定，熟悉界面图标含义。如遇到陌生术语可在<a href="https://home-portal-mahjong.com" class="inline-link">麻将胡了</a>站点内检索。</p>
+      <p style="margin-top:0.6rem; font-size:0.9rem; color: #3f685f;">🔔 适度娱乐，合理安排时间。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 (杂志风格，控制信息量) -->
+  <div class="faq-mini">
+    <h2>常见概述摘要</h2>
+    <div class="faq-item">
+      <strong>“胡了”一定要自摸吗？</strong>
+      <span>不一定。点炮（别人打出你需要的牌）同样可以胡牌，具体看游戏规则设定。</span>
+    </div>
+    <div class="faq-item">
+      <strong>番数越高越难胡？</strong>
+      <span>通常如此，但部分平台设有上限番型或特殊加倍规则。新手建议从低番牌型开始练习。</span>
+    </div>
+    <div class="faq-item">
+      <strong>如何快速了解本地规则？</strong>
+      <span>可参考 <a href="https://home-portal-mahjong.com" class="inline-link">麻将胡了</a> 提供的规则分类页面，注意核对“地方变种”标注。</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 页尾访问提示 (自然嵌入) -->
+  <footer class="footer-note">
+    <p><span style="font-weight: 500;">杂志专题 · 简明篇</span><br>
+    本页所有内容仅作为知识介绍与访问提醒，不构成任何操作建议。</p>
+    <p>若你需要温习规则或查询细节，<a href="https://home-portal-mahjong.com" class="inline-link">麻将胡了</a> 是一个中立的参考方向。</p>
+    <div class="visit-hint">◈ 访问前留意条款 · 理性参与 ◈</div>
+    <p style="font-size:0.8rem; margin-top:0.5rem; opacity:0.7;">面向一般兴趣读者 · 移动端友好排版</p>
+  </footer>
+
+</div>
+</body>
+</html>

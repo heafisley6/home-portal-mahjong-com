@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heafisley6.github.io/home-portal-mahjong-com/sitemap.xml
